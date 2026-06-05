@@ -3,7 +3,7 @@
 
 This is a qbittorrent OCI image built with qbittorrent-nox from https://launchpad.net/~qbittorrent-team/+archive/ubuntu/qbittorrent-stable.
 
-Base image is ubuntu:jammy.
+Base image is ubuntu:resolute.
 
 The image can be pulled from the following repositories:
 - Docker Hub [here](https://hub.docker.com/repository/docker/chimbosonic/qbittorrent)

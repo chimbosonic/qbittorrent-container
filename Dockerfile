@@ -1,7 +1,7 @@
-FROM ubuntu:jammy
+FROM ubuntu:resolute
 
 ENV QBITTORRENT_SIG_KEY=401E8827DA4E93E44C7D01E6D35164147CA69FC4
-SHELL ["/bin/bash", "-c"] 
+SHELL ["/bin/bash", "-c"]
 
 RUN groupadd --gid 1000 torrent \
 && useradd -d /home/torrent -ms /bin/bash --system --gid 1000 --uid 1000 torrent \
