@@ -1,23 +1,19 @@
 FROM ubuntu:resolute
 
-ENV QBITTORRENT_SIG_KEY=401E8827DA4E93E44C7D01E6D35164147CA69FC4
 SHELL ["/bin/bash", "-c"]
 
-RUN groupadd --gid 1000 torrent \
-&& useradd -d /home/torrent -ms /bin/bash --system --gid 1000 --uid 1000 torrent \
+RUN groupadd --gid 1001 torrent \
+&& useradd -d /home/torrent -ms /bin/bash --system --gid 1001 --uid 1001 torrent \
 && mkdir -p /downloads \
 && chown torrent:torrent /downloads
 
 RUN apt-get update \
-&& apt-get install -y gpg \
-&& apt-key adv --keyserver keyserver.ubuntu.com --recv-keys ${QBITTORRENT_SIG_KEY} \
-&& source /etc/lsb-release \
-&& echo "deb http://ppa.launchpad.net/qbittorrent-team/qbittorrent-stable/ubuntu ${DISTRIB_CODENAME} main" >> /etc/apt/sources.list \
-&& apt-get update \
-&& apt-get install -y curl tini qbittorrent-nox python3 \
-&& apt-get remove -y gpg \
-&& apt-get auto-remove -y \
-&& apt-get clean  \
+&& apt-get install -y --no-install-recommends software-properties-common \
+&& add-apt-repository ppa:qbittorrent-team/qbittorrent-stable \
+&& apt-get install -y --no-install-recommends curl tini qbittorrent-nox python3 \
+&& apt-get purge -y software-properties-common \
+&& apt-get autoremove -y \
+&& apt-get clean \
 && rm -rf /var/lib/apt/lists/*
 
 COPY entrypoint.sh /bin/entrypoint.sh
