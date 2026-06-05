@@ -2,8 +2,10 @@ FROM ubuntu:resolute
 
 SHELL ["/bin/bash", "-c"]
 
-RUN groupadd --gid 1001 torrent \
-&& useradd -d /home/torrent -ms /bin/bash --system --gid 1001 --uid 1001 torrent \
+RUN userdel -r ubuntu
+
+RUN groupadd --gid 1000 torrent \
+&& useradd -d /home/torrent -ms /bin/bash --system --gid 1000 --uid 1000 torrent \
 && mkdir -p /downloads \
 && chown torrent:torrent /downloads
 
